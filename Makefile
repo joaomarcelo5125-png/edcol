@@ -1,40 +1,29 @@
+# Makefile do framework EDCol (todos os arquivos na mesma pasta)
 CC      ?= gcc
 CFLAGS  ?= -std=c99 -O2 -Wall -Wextra -pedantic
-INCLUDE  = -Iinclude
-SRC      = src/aluno.c src/hash_table.c src/bst.c src/grafo.c \
-           src/ordenacao.c src/busca.c src/colecao.c
-OBJ      = $(SRC:src/%.c=build/%.o)
+LIB_SRC  = aluno.c hash_table.c bst.c grafo.c ordenacao.c busca.c colecao.c
 
 .PHONY: all demo test bench clean
 
-all: build/libedcol.a build/demo build/testes build/benchmark
+all: demo_edcol testes_edcol benchmark_edcol
 
-build/%.o: src/%.c | build
-	$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+demo_edcol: demo.c $(LIB_SRC)
+	$(CC) $(CFLAGS) -I. demo.c $(LIB_SRC) -o $@
 
-build/libedcol.a: $(OBJ)
-	ar rcs $@ $^
+testes_edcol: testes.c $(LIB_SRC)
+	$(CC) $(CFLAGS) -I. testes.c $(LIB_SRC) -o $@
 
-build/demo: examples/demo.c build/libedcol.a
-	$(CC) $(CFLAGS) $(INCLUDE) $< build/libedcol.a -o $@
+benchmark_edcol: benchmark.c $(LIB_SRC)
+	$(CC) $(CFLAGS) -I. benchmark.c $(LIB_SRC) -o $@
 
-build/testes: tests/testes.c build/libedcol.a
-	$(CC) $(CFLAGS) $(INCLUDE) $< build/libedcol.a -o $@
+demo: demo_edcol
+	./demo_edcol
 
-build/benchmark: bench/benchmark.c build/libedcol.a
-	$(CC) $(CFLAGS) $(INCLUDE) $< build/libedcol.a -o $@
+test: testes_edcol
+	./testes_edcol
 
-build:
-	mkdir -p build
-
-demo: build/demo
-	./build/demo
-
-test: build/testes
-	./build/testes
-
-bench: build/benchmark
-	./build/benchmark
+bench: benchmark_edcol
+	./benchmark_edcol
 
 clean:
-	rm -rf build
+	rm -f demo_edcol testes_edcol benchmark_edcol

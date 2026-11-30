@@ -2,7 +2,7 @@
 
 Trabalho Discente Efetivo (TDE 02) da disciplina **Estrutura de Dados**, curso de Análise e Desenvolvimento de Sistemas, UNIFACEMA (Prof. Nayron Morais Almeida).
 
-**Equipe:** João Marcelo Rocha Nogueira, Pedro Henrique Santos Arruda, Gleidson Sousa Dias, João Gabriel Oliveira Varão Rocha.
+**Equipe:** João Marcelo Rocha Nogueira, Pedro Henrique Santos Arruda, Gleidson Sousa Dias, João Gabriel Oliveira Varão Rocha, Davi Paulino Moraes de Souza Santos.
 
 O EDCol é uma biblioteca reutilizável que faz o CRUD de uma coleção de dados complexos. Para cada operação, ela usa a estrutura de dados mais eficiente. O estudo de caso é um cadastro de **alunos e disciplinas**.
 
@@ -14,22 +14,29 @@ O EDCol é uma biblioteca reutilizável que faz o CRUD de uma coleção de dados
 | Consultar alunos com média ≥ x | Busca binária (limite inferior) | O(log n) |
 | Disciplinas, colegas e grau de conexão | Grafo bipartido + BFS | O(V + E) |
 
-## Estrutura
+## Arquivos
 
-```
-include/   cabeçalhos (API pública de cada módulo)
-src/       implementações: hash_table, bst, grafo, ordenacao, busca, colecao
-examples/  demo.c: demonstração do CRUD completo
-tests/     testes automatizados
-bench/     benchmark: análise experimental
-```
+| Arquivo | Conteúdo |
+|---|---|
+| `aluno.h` / `aluno.c` | tipo de dado gerenciado (Aluno) e comparadores |
+| `hash_table.h` / `hash_table.c` | tabela hash com encadeamento separado e rehash |
+| `bst.h` / `bst.c` | árvore binária de busca |
+| `grafo.h` / `grafo.c` | grafo com listas de adjacência e BFS |
+| `ordenacao.h` / `ordenacao.c` | insertion sort, merge sort e quick sort |
+| `busca.h` / `busca.c` | busca sequencial, busca binária e limite inferior |
+| `colecao.h` / `colecao.c` | fachada que integra todas as estruturas |
+| `demo.c` | demonstração do CRUD completo |
+| `testes.c` | testes automatizados |
+| `benchmark.c` | análise experimental de desempenho |
 
 ## Compilar e executar
 
 Requer `gcc` (ou `clang`) e `make`. No Windows, use MinGW ou WSL.
 
+Sem `make`, compile direto: `gcc -std=c99 -O2 -I. demo.c aluno.c hash_table.c bst.c grafo.c ordenacao.c busca.c colecao.c -o demo`
+
 ```bash
-make          # compila a biblioteca (build/libedcol.a) e os programas
+make          # compila os programas
 make demo     # roda a demonstração
 make test     # roda os testes
 make bench    # roda o benchmark
