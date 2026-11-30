@@ -1,0 +1,34 @@
+Benchmark EDCol (resultados variam conforme o computador)
+
+[1] ORDENACAO por matricula (tempo em ms | comparacoes)
+n          entrada                 Insertion                  Merge                  Quick
+1000       aleatoria           0.48 | 256456           0.06 | 10342           0.05 | 10465
+1000       ordenada               0.00 | 999             0.00 | 999            0.02 | 6942
+10000      aleatoria        59.39 | 24899822          1.15 | 128251          1.08 | 150777
+10000      ordenada              0.03 | 9999            0.04 | 9999          0.32 | 108986
+100000     aleatoria              (inviavel)        16.00 | 1647640        12.25 | 1826301
+100000     ordenada             0.76 | 99999           0.91 | 99999         4.79 | 1391821
+
+[2] BUSCA de 10000 matriculas em 100000 alunos (tempo medio por busca)
+  Busca sequencial (vetor desordenado):    168.864 us
+  Busca binaria (vetor ordenado):            0.238 us  (+ 10.87 ms p/ ordenar 1 vez)
+  Arvore binaria de busca:                   0.754 us  (altura 38)
+  Tabela hash:                               0.012 us  (fator de carga 0.38)
+  (acertos somando os 4 metodos: 40000 de 40000)
+
+[3] ALTURA DA BST conforme a ordem de insercao
+  n=1000    log2(n)~9   aleatoria: altura 21   | ordenada: altura 1000   (3.8 ms p/ inserir)
+  n=10000   log2(n)~13  aleatoria: altura 30   | ordenada: altura 10000  (322.6 ms p/ inserir)
+  n=100000  log2(n)~16  aleatoria: altura 48   | ordenada: (inviavel)
+
+[4] FRAMEWORK COMPLETO: 50000 alunos, 200 disciplinas, 5 disciplinas por aluno
+  Inserir 50000 alunos:                    36.56 ms (0.731 us/aluno)
+  Matricular 250000 vinculos:               13.09 ms
+  Listar ordenado por nome:             13.36 ms
+  Media >= 9.0 (1a vez, ordena):         8.18 ms
+  Media >= 9.5 (cache + binaria):       0.001 ms (2498 alunos)
+  Colegas de um aluno:                  0.756 ms (5862 colegas)
+  Grau de conexao (BFS, media):         0.257 ms (grau medio 1.88)
+  Remover 25000 alunos:                    41.73 ms
+  Alunos: 25000 | Fator de carga da hash: 0.19 | Altura da BST: 59
+  Grafo: 25200 vertices, 123773 arestas
