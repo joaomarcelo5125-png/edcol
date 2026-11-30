@@ -14,6 +14,18 @@ O EDCol é uma biblioteca reutilizável que faz o CRUD de uma coleção de dados
 | Consultar alunos com média ≥ x | Busca binária (limite inferior) | O(log n) |
 | Disciplinas, colegas e grau de conexão | Grafo bipartido + BFS | O(V + E) |
 
+## Contribuições dos membros
+
+Todos participaram da definição da arquitetura, da revisão do código e da redação final do relatório.
+
+| Membro | Contribuição |
+|---|---|
+| João Marcelo Rocha Nogueira | Implementação da tabela hash (dispersão, tratamento de colisões e redimensionamento) e da fachada Colecao, que integra os módulos; redação da seção de Metodologia. |
+| Pedro Henrique Santos Arruda | Implementação da árvore binária de busca (inserção, busca, remoção e percursos) e dos métodos de busca sequencial, binária e limite inferior; redação da Introdução. |
+| Gleidson Sousa Dias | Implementação dos algoritmos de ordenação (insertion sort, merge sort e quick sort) e do programa de benchmark; coleta e organização dos dados experimentais; redação de Resultados e Discussões. |
+| João Gabriel Oliveira Varão Rocha | Implementação do grafo e da busca em largura, do programa de demonstração e dos testes automatizados; organização do repositório; redação da Conclusão e normalização do relatório segundo a ABNT. |
+| Davi Paulino Moraes de Souza Santos | Revisão do código-fonte e dos comentários, apoio na execução dos testes e do benchmark, conferência dos resultados apresentados nas tabelas e revisão final do texto do relatório. |
+
 ## Arquivos
 
 | Arquivo | Conteúdo |
